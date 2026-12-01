@@ -37,17 +37,23 @@ The sample also demonstrates how external routing services can be integrated wit
 
 **Visual Studio Code**
 
-1. Clone or download this repository.
-2. Open the repository folder in Visual Studio Code.
-3. Open the integrated terminal.
-4. Navigate to the directory containing `MapsBlaz.csproj`.
+1. Open the repository folder in Visual Studio Code.
+2. Open the integrated terminal.
+3. Navigate to the directory containing `.csproj` file.
+4. Add your Google Maps Directions API key to `_Host.html` as described in the sample.
+5. Restore the NuGet packages by running the following command:
+   ```bash
+   dotnet restore
+   ```
+6. Build the application by running the following command:
+   ```bash
+   dotnet build
+   ```
+7. Run the application by executing the following command:
+   ```bash
+   dotnet run
+   ```
 
-```bash
-dotnet restore
-dotnet run
-```
-
-5. Add the required Google Maps Directions API key configuration and open the local URL displayed in the terminal.
 
 ## Support and Feedback
 

@@ -19,8 +19,10 @@ The sample also demonstrates how external routing services can be integrated wit
 ## Prerequisites
 
 - Visual Studio 2022 or Visual Studio Code
-- .NET SDK compatible with the project's target framework
-- Google Maps Directions API key
+- .NET 10 SDK
+- A Google Maps browser API key with Maps JavaScript API and Directions API enabled to draw routes
+
+Set `GoogleMaps__ApiKey` in the application's environment. The browser receives this key when it loads Google Maps, so restrict it to the sample's allowed website origins and required APIs.
 
 ## How to Run the Project
 
@@ -30,7 +32,7 @@ The sample also demonstrates how external routing services can be integrated wit
 2. Open the available solution file if present; otherwise open `MapsBlaz.csproj`.
 3. Restore all NuGet packages.
 4. Set the Blazor Server project as the startup project if required.
-5. Add your Google Maps Directions API key to `_Host.html` as described in the sample.
+5. Set `GoogleMaps__ApiKey` as described above.
 6. Build the project.
 7. Run the application using `Ctrl+F5`.
 8. Open the local URL provided by the ASP.NET Core application.
@@ -40,7 +42,7 @@ The sample also demonstrates how external routing services can be integrated wit
 1. Open the repository folder in Visual Studio Code.
 2. Open the integrated terminal.
 3. Navigate to the directory containing `.csproj` file.
-4. Add your Google Maps Directions API key to `_Host.html` as described in the sample.
+4. Set `GoogleMaps__ApiKey` as described above.
 5. Restore the NuGet packages by running the following command:
    ```bash
    dotnet restore

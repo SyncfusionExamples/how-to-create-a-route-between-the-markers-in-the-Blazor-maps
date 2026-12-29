@@ -1,4 +1,4 @@
-﻿@page "/"
+@page "/"
 
 @using Syncfusion.Blazor.Maps
 @using System.Collections.ObjectModel;
@@ -17,6 +17,11 @@
 <br />
 
 <button @onclick="AddRoutes">Add Routes</button>
+
+@if (routeError is not null)
+{
+    <p role="alert" class="text-danger">@routeError</p>
+}
 
 <div>
     <SfMaps ID="Maps">
@@ -45,6 +50,7 @@
 
 @code
 {
+    private string? routeError;
     private string markerSource = string.Empty;
     private string markerDestination = string.Empty;
     public List<double> LatitudePoints = new List<double>();
@@ -67,10 +73,17 @@
 
     public async Task AddRoutes()
     {
+        routeError = null;
         ClearPoints();
         if (markerSource != string.Empty && markerDestination != string.Empty)
         {
             var response = await JSRuntime.InvokeAsync<JsonElement>("initMap", markerSource, markerDestination);
+            if (response.TryGetProperty("error", out var error))
+            {
+                routeError = error.GetString();
+                return;
+            }
+
             Cities.Add(new MapMarker
                 {
                     Latitude = response.GetProperty("startLocation").GetProperty("latitude").GetDouble(),
